@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmileWhite Lab Results Dashboard
 
-## Getting Started
+A Next.js application for viewing and managing lab test results.  
+Supports filtering, searching, status updates, and feedback via MUI Snackbars.
 
-First, run the development server:
+---
 
-```bash
+## Setup Instructions
+
+### Install dependencies
+npm install
+
+### Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Run tests
+npm run test
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### (Optional) Run tests and dev server together
+npm run devTest
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+### Architectural Choices
+## React Query over Redux
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Handles caching, loading, and error states automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Less boilerplate than Redux + Thunks.
 
-## Deploy on Vercel
+- Auto-refetch after mutations (e.g., status update).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Logic extracted into pure functions
+
+- Example: filterResults and formatDate live in utils/.
+
+- Easier to test with simple unit tests.
+
+- Hooks become thin wrappers, focused on data + UI.
+
+
+## Controlled Components for Filters
+
+- Search, status, and test type filters are fully controlled by React state to avoid sync issues.
+
+
+## MUI only where useful
+
+- Only used for Snackbar (clean + accessible) and Icon
+
+- Main styling done with Tailwind for simplicity & customization.
+
+
+## Separation of Concerns
+
+- API layer isolated in api/
+
+- Reusable UI components in components/
+
+- Basic reusable helpers in utils/
+
+- Data fetching in hooks
+
+- Tests in __tests__ (mirrors structure of the app)
+
+
+### Trade-offs / Assumptions
+## Using React Query means:
+
+- We rely on its caching rather than manual state management.
+
+- Slight learning curve but cleaner long-term.
+
+## No Redux to keep things lightweight.
+
+- Redux was overkill for this scope.
+
+- React Query + local component state was enough.
+
+## Error boundaries are not implemented globally.
+
+- We handle API errors locally with snackbars.
+
+- Could add a global boundary in production.
+
+
+### Tech Stack
+
+- Next.js 15 (App Router)
+
+- React 19
+
+- TypeScript
+
+- TailwindCSS
+
+- MUI (Snackbar only and Icons)
+
+- React Query
+
+- Jest + React Testing Library
+
+
+### Summary
+
+This project focuses on clean separation of concerns, testability, and a modern React architecture using React Query and utility-based logic. The combination of Tailwind + lightweight MUI keeps the UI flexible without heavy dependencies.
